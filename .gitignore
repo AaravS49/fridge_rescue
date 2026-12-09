@@ -1,0 +1,8 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.vercel/
+.DS_Store
+Fridge_Rescue_Project.zip

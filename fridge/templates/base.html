@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Keep track of your shared fridge and find recipes for ingredients you already have.">
+  <title>{% block title %}Fridge Rescue{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="{{ url_for('home') }}">Fridge Rescue<span class="brand-dot" aria-hidden="true"></span></a>
+      <nav aria-label="Main navigation">
+        {% if not hide_account and current_user.is_authenticated %}
+          <a href="{{ url_for('inventory.dashboard') }}">My fridge</a>
+          <a href="{{ url_for('recipes.search') }}">Find recipes</a>
+          <a href="{{ url_for('recipes.saved') }}">Saved recipes</a>
+          <a href="{{ url_for('households.details') }}">Household</a>
+          <form action="{{ url_for('auth.logout') }}" method="post" class="inline-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="nav-button" type="submit">Log out</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('auth.login') }}">Log in</a>
+          <a class="button small" href="{{ url_for('auth.register') }}">Get started</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <div class="messages" aria-live="polite">
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+        <p class="notice {{ category }}">{{ message }}</p>
+      {% endfor %}
+    </div>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer"><span>Fridge Rescue</span><span>Know what you have. Cook something good.</span></footer>
+</body>
+</html>

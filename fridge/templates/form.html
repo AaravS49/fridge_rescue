@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% from '_forms.html' import field_control with context %}
+{% block title %}{{ title }} · Fridge Rescue{% endblock %}
+{% block content %}
+<section class="form-card">
+  <h1>{{ title }}</h1>
+  <p class="muted">{{ subtitle }}</p>
+  <form method="post">
+    {{ form.hidden_tag() }}
+    {% for field in form if field.type not in ['CSRFTokenField', 'HiddenField', 'SubmitField'] %}
+      {{ field_control(field) }}
+    {% endfor %}
+    {{ form.submit(class='button full') }}
+  </form>
+  {% if footer_url %}<p class="form-footer">{{ footer }} <a href="{{ footer_url }}">{{ footer_label }}</a></p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}My fridge · Fridge Rescue{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">{{ household.name }}</p><h1>What's in the fridge?</h1><p class="muted">Ingredients are sorted by their best-by dates.</p></div><a class="button" href="{{ url_for('inventory.add') }}">Add ingredient</a></div>
+<div class="stats"><div><strong>{{ counts.total }}</strong><span>Ingredients</span></div><div><strong>{{ counts.soon }}</strong><span>Due within 3 days</span></div><div><strong>{{ counts.past }}</strong><span>Past best-by date</span></div></div>
+<form class="filter-bar" method="get">
+  <div class="field"><label for="q">Find an ingredient</label><input id="q" name="q" type="search" value="{{ query }}" maxlength="80" placeholder="e.g. spinach"></div>
+  <div class="field"><label for="status">Best-by date</label><select id="status" name="status">{% for value, label in [('all','All ingredients'), ('soon','Due within 3 days'), ('past','Past best-by date'), ('later','More than 3 days away')] %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+  <button class="button secondary" type="submit">Filter</button>
+</form>
+{% if items %}
+<div class="ingredient-grid">
+  {% for item in items %}
+  <article class="ingredient-card">
+    <div class="card-heading"><h2>{{ item.name }}</h2><span class="status {{ item.status }}">{% if item.days_left < 0 %}Past best-by{% elif item.days_left == 0 %}Best-by today{% elif item.status == 'soon' %}Use it soon{% else %}{{ item.days_left }} days away{% endif %}</span></div>
+    <p class="amount">{{ item.quantity|quantity }} {{ item.unit }}</p>
+    <p class="muted">Best-by {{ item.best_by }}</p>
+    <a class="recipe-link" href="{{ url_for('recipes.search', ingredient=item.name) }}">Find recipes with {{ item.name }}</a>
+    <div class="card-actions"><a href="{{ url_for('inventory.edit', item_id=item._id) }}">Edit</a><form action="{{ url_for('inventory.delete', item_id=item._id) }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link-button danger" type="submit">Remove</button></form></div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state"><h2>{% if counts.total %}No matching ingredients{% else %}Your fridge starts here{% endif %}</h2><p>{% if counts.total %}Try another search or select all ingredients.{% else %}Add your first ingredient to start your shared inventory.{% endif %}</p><a class="button" href="{{ url_for('inventory.add') }}">Add ingredient</a></div>
+{% endif %}
+{% endblock %}

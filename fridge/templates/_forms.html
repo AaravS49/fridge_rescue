@@ -1,0 +1,19 @@
+{% macro field_control(field) %}
+  <div class="field">
+    {{ field.label }}
+    {% if field.type == 'DecimalField' %}
+      {{ field(step='0.01', min='0.01', max='1000000', inputmode='decimal', aria_describedby=field.id ~ '-error') }}
+    {% elif field.type == 'TextAreaField' %}
+      {{ field(rows=4, maxlength=1000, aria_describedby=field.id ~ '-error') }}
+    {% elif field.name == 'email' %}
+      {{ field(type='email', autocomplete='email', aria_describedby=field.id ~ '-error') }}
+    {% elif field.type == 'PasswordField' %}
+      {{ field(autocomplete='current-password' if request.endpoint == 'auth.login' else 'new-password', aria_describedby=field.id ~ '-error') }}
+    {% else %}
+      {{ field(aria_describedby=field.id ~ '-error') }}
+    {% endif %}
+    <div id="{{ field.id }}-error" class="field-errors">
+      {% for error in field.errors %}<p>{{ error }}</p>{% endfor %}
+    </div>
+  </div>
+{% endmacro %}
