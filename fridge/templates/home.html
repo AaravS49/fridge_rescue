@@ -1,28 +1,13 @@
 {% extends 'base.html' %}
 {% block content %}
 <section class="hero">
-  <div>
-    <p class="eyebrow">A little less food waste</p>
-    <h1>Good food deserves<br>to get eaten.</h1>
-    <p class="hero-description">Keep a shared fridge list, see what needs using soon, and find your next meal from what's already inside.</p>
-    {% if current_user.is_authenticated %}
-      <a class="button" href="{{ url_for('inventory.dashboard') }}">Open my fridge</a>
-    {% else %}
-      <a class="button" href="{{ url_for('auth.register') }}">Start your shared fridge</a>
-      <a class="text-link" href="{{ url_for('auth.login') }}">Log in</a>
-    {% endif %}
-  </div>
-  <div class="preview-card" aria-label="Example fridge inventory">
-    <div class="card-heading"><h2>In the fridge</h2><span class="muted">Example</span></div>
-    <div class="preview-row"><div><strong>Spinach</strong><span>1 pack</span></div><span class="status soon">Use it soon</span></div>
-    <div class="preview-row"><div><strong>Greek yogurt</strong><span>500 grams</span></div><span class="status soon">Use it soon</span></div>
-    <div class="preview-row"><div><strong>Carrots</strong><span>6 items</span></div><span class="status later">Later this week</span></div>
-    <p class="muted preview-note">Everyone in your household sees the same list.</p>
-  </div>
-</section>
-<section class="feature-grid" aria-label="How it works">
-  <article><h2>One shared fridge</h2><p>Add ingredients and invite your roommates with a household code.</p></article>
-  <article><h2>See what needs using</h2><p>Best-by dates put the ingredients that need attention first.</p></article>
-  <article><h2>Turn it into dinner</h2><p>Pick an ingredient, explore recipes, and save the ones you like.</p></article>
+  <h1>Fridge Rescue</h1>
+  <p class="muted">Track ingredients and best-by dates in a shared fridge, and find recipes using what you have.</p>
+  {% if current_user.is_authenticated %}
+    <a class="button" href="{{ url_for('inventory.dashboard') }}">Open my fridge</a>
+  {% else %}
+    <a class="button" href="{{ url_for('auth.register') }}">Create an account</a>
+    <a class="text-link" href="{{ url_for('auth.login') }}">Log in</a>
+  {% endif %}
 </section>
 {% endblock %}

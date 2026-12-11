@@ -1,13 +1,13 @@
 {% extends 'base.html' %}
 {% block title %}Find recipes · Fridge Rescue{% endblock %}
 {% block content %}
-<div class="page-heading"><div><p class="eyebrow">Make something good</p><h1>Start with an ingredient.</h1><p class="muted">Search one ingredient at a time. Each recipe lists everything you'll need.</p></div></div>
+<div class="page-heading"><div><h1>Find recipes</h1></div></div>
 <form method="get" class="recipe-search"><div class="field"><label for="ingredient">Ingredient</label><input id="ingredient" name="ingredient" value="{{ ingredient }}" maxlength="80" required placeholder="e.g. chicken breast"></div><button class="button" type="submit">Find recipes</button></form>
 {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
 {% if results %}
 <p class="muted">{{ results|length }} recipes using {{ ingredient }}</p>
-<div class="recipe-grid">{% for meal in results %}<article class="recipe-card">{% if meal.image %}<img src="{{ meal.image }}" alt="{{ meal.name }}" loading="lazy">{% endif %}<div class="recipe-card-body"><h2><a href="{{ url_for('recipes.detail', meal_id=meal.meal_id) }}">{{ meal.name }}</a></h2><a href="{{ url_for('recipes.detail', meal_id=meal.meal_id) }}">View recipe</a></div></article>{% endfor %}</div>
+<div class="recipe-grid">{% for meal in results %}<article class="recipe-card">{% if meal.image %}<img src="{{ meal.image }}" alt="{{ meal.name }}" loading="lazy">{% endif %}<div class="recipe-card-body"><h2><a href="{{ url_for('recipes.detail', meal_id=meal.meal_id) }}">{{ meal.name }}</a></h2></div></article>{% endfor %}</div>
 {% elif ingredient and not error %}<div class="empty-state"><h2>No recipes found</h2><p>Try a simpler ingredient name, such as spinach, chicken breast, or rice.</p></div>
-{% elif not error %}<div class="empty-state"><h2>What's waiting in your fridge?</h2><p>Choose an ingredient from your fridge or search above.</p><a href="{{ url_for('inventory.dashboard') }}">Open my fridge</a></div>{% endif %}
+{% elif not error %}<div class="empty-state"><a href="{{ url_for('inventory.dashboard') }}">Browse ingredients in my fridge</a></div>{% endif %}
 <p class="attribution">Recipes and photos from <a href="https://www.themealdb.com/">TheMealDB</a>.</p>
 {% endblock %}

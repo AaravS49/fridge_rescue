@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
 {% block title %}Household · Fridge Rescue{% endblock %}
 {% block content %}
-<div class="page-heading"><div><p class="eyebrow">Your household</p><h1>{{ household.name }}</h1></div><a class="button" href="{{ url_for('inventory.dashboard') }}">Open fridge</a></div>
+<div class="page-heading"><div><h1>{{ household.name }}</h1></div><a class="button" href="{{ url_for('inventory.dashboard') }}">Open fridge</a></div>
 <div class="two-column">
-  <section class="panel"><h2>Invite a roommate</h2><p>Share this code so they can join your fridge after creating an account.</p><p class="invite-code">{{ household.invite_code }}</p><p class="muted">One household per account.</p></section>
+  <section class="panel"><h2>Invite code</h2><p>Share this code with anyone you want to invite to your household.</p><p class="invite-code">{{ household.invite_code }}</p><p class="muted">One household per account.</p></section>
   <section class="panel"><h2>Household members</h2><ul class="member-list">{% for member in members %}<li>{{ member.name }}</li>{% endfor %}</ul></section>
 </div>
 {% endblock %}

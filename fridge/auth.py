@@ -42,7 +42,7 @@ def register():
             login_user(User(document))
             session.permanent = True
             return redirect(url_for("households.create"))
-    return render_template("form.html", form=form, title="Create your account", subtitle="Keep your fridge in sync.", footer="Already have an account?", footer_url=url_for("auth.login"), footer_label="Log in")
+    return render_template("form.html", form=form, title="Create an account", footer="Already have an account?", footer_url=url_for("auth.login"), footer_label="Log in")
 
 
 @auth.route("/login", methods=["GET", "POST"])
@@ -58,7 +58,7 @@ def login():
             session.permanent = True
             return redirect(url_for("inventory.dashboard"))
         form.password.errors.append("Email or password is incorrect.")
-    return render_template("form.html", form=form, title="Welcome back", subtitle="Your household's fridge is waiting.", footer="New to Fridge Rescue?", footer_url=url_for("auth.register"), footer_label="Create an account")
+    return render_template("form.html", form=form, title="Log in", footer="New to Fridge Rescue?", footer_url=url_for("auth.register"), footer_label="Create an account")
 
 
 @auth.post("/logout")

@@ -63,7 +63,7 @@ def add():
         })
         flash("Ingredient added to the shared fridge.", "success")
         return redirect(url_for("inventory.dashboard"))
-    return render_template("form.html", form=form, title="Add an ingredient", subtitle="Enter the amount you have and the date on its label.", footer_url=url_for("inventory.dashboard"), footer_label="Back to fridge")
+    return render_template("form.html", form=form, title="Add ingredient", footer_url=url_for("inventory.dashboard"), footer_label="Back to fridge")
 
 
 @inventory.route("/items/<item_id>/edit", methods=["GET", "POST"])
@@ -81,7 +81,7 @@ def edit(item_id):
             abort(404)
         flash("Ingredient updated.", "success")
         return redirect(url_for("inventory.dashboard"))
-    return render_template("form.html", form=form, title="Edit ingredient", subtitle="Update the amount or details for your household.", footer_url=url_for("inventory.dashboard"), footer_label="Back to fridge")
+    return render_template("form.html", form=form, title="Edit ingredient", footer_url=url_for("inventory.dashboard"), footer_label="Back to fridge")
 
 
 @inventory.post("/items/<item_id>/delete")

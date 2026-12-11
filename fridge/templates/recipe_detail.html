@@ -4,7 +4,7 @@
 {% block content %}
 <a class="back-link" href="{{ url_for('recipes.search') }}">Back to recipe search</a>
 <div class="recipe-detail">
-  <div>{% if meal.image %}<img class="detail-image" src="{{ meal.image }}" alt="{{ meal.name }}">{% endif %}<section class="panel"><h2>{% if is_saved %}Update your saved recipe{% else %}Save for later{% endif %}</h2><form method="post">{{ form.hidden_tag() }}{{ field_control(form.note) }}{{ form.submit(class='button') }}</form></section></div>
-  <article><p class="eyebrow">{{ meal.category }}</p><h1>{{ meal.name }}</h1><h2>Ingredients</h2><ul class="ingredient-list">{% for ingredient in meal.ingredients %}<li>{{ ingredient.measure }} {{ ingredient.name }}</li>{% endfor %}</ul><h2>Instructions</h2><div class="instructions">{{ meal.instructions }}</div><p class="attribution">Recipe and photo from <a href="https://www.themealdb.com/">TheMealDB</a>.</p></article>
+  <div>{% if meal.image %}<img class="detail-image" src="{{ meal.image }}" alt="{{ meal.name }}">{% endif %}<section class="panel"><h2>{% if is_saved %}Edit note{% else %}Save recipe{% endif %}</h2><form method="post">{{ form.hidden_tag() }}{{ field_control(form.note) }}{{ form.submit(class='button') }}</form></section></div>
+  <article><h1>{{ meal.name }}</h1>{% if meal.category %}<p class="muted">{{ meal.category }}</p>{% endif %}<h2>Ingredients</h2><ul class="ingredient-list">{% for ingredient in meal.ingredients %}<li>{{ ingredient.measure }} {{ ingredient.name }}</li>{% endfor %}</ul><h2>Instructions</h2><div class="instructions">{{ meal.instructions }}</div><p class="attribution">Recipe and photo from <a href="https://www.themealdb.com/">TheMealDB</a>.</p></article>
 </div>
 {% endblock %}

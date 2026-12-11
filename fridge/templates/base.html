@@ -11,7 +11,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="nav-wrap">
-      <a class="brand" href="{{ url_for('home') }}">Fridge Rescue<span class="brand-dot" aria-hidden="true"></span></a>
+      <a class="brand" href="{{ url_for('home') }}">Fridge Rescue</a>
       <nav aria-label="Main navigation">
         {% if not hide_account and current_user.is_authenticated %}
           <a href="{{ url_for('inventory.dashboard') }}">My fridge</a>
@@ -24,7 +24,7 @@
           </form>
         {% else %}
           <a href="{{ url_for('auth.login') }}">Log in</a>
-          <a class="button small" href="{{ url_for('auth.register') }}">Get started</a>
+          <a class="button small" href="{{ url_for('auth.register') }}">Sign up</a>
         {% endif %}
       </nav>
     </div>
@@ -37,6 +37,5 @@
     </div>
     {% block content %}{% endblock %}
   </main>
-  <footer class="site-footer"><span>Fridge Rescue</span><span>Know what you have. Cook something good.</span></footer>
 </body>
 </html>

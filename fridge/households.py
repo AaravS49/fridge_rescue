@@ -64,7 +64,7 @@ def create():
             if owner["household_id"] != owner_id:
                 database.households.delete_one({"_id": owner_id})
         return redirect(url_for("households.details"))
-    return render_template("form.html", form=form, title="Start a shared fridge", subtitle="Choose a name for your household.", footer="Have an invite code?", footer_url=url_for("households.join"), footer_label="Join a household")
+    return render_template("form.html", form=form, title="Create a household", footer="Have an invite code?", footer_url=url_for("households.join"), footer_label="Join a household")
 
 
 @households.route("/join", methods=["GET", "POST"])
@@ -84,7 +84,7 @@ def join():
                 flash("Your household is ready.", "success")
             return redirect(url_for("inventory.dashboard"))
         form.invite_code.errors.append("That invite code was not found.")
-    return render_template("form.html", form=form, title="Join a household", subtitle="Enter the 10-character code your roommate shared.", footer="Starting a new household?", footer_url=url_for("households.create"), footer_label="Create one")
+    return render_template("form.html", form=form, title="Join a household", subtitle="Enter the 10-character code your roommate shared.", footer="Need a household?", footer_url=url_for("households.create"), footer_label="Create a household")
 
 
 @households.get("/")
