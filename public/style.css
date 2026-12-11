@@ -37,8 +37,20 @@ nav a { text-decoration: none; }
 .button.secondary:hover { background: #e9f0e4; }
 .button.small { padding: 7px 15px; font-size: .85rem; }
 .button.full { width: 100%; }
-.text-link { display: inline-block; margin-left: 24px; font-size: .95rem; }
-.hero { max-width: 36rem; padding-top: clamp(2.5rem, 8vw, 5rem); }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  margin-top: clamp(1.5rem, 5vw, 3.5rem);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  background: #f0ebde;
+  border-radius: 20px;
+}
+.hero h1 { font-size: clamp(2rem, 4.5vw, 3.5rem); }
+.hero-copy p { max-width: 36ch; color: var(--muted); font-size: 1.06rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.hero-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
 .card-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
 .card-heading h2 { overflow-wrap: anywhere; }
 .status { display: inline-block; font-size: .72rem; font-weight: 600; padding: 5px 9px; border-radius: 6px; white-space: nowrap; }
@@ -105,7 +117,7 @@ textarea { resize: vertical; }
 @media (max-width: 620px) {
   .nav-wrap { padding: 17px 20px; }
   .container { padding: 0 20px 50px; }
-  .two-column, .recipe-detail { grid-template-columns: 1fr; }
+  .hero, .two-column, .recipe-detail { grid-template-columns: 1fr; }
   .ingredient-grid, .recipe-grid { grid-template-columns: 1fr; }
   .filter-bar { grid-template-columns: 1fr; }
   .recipe-search { grid-template-columns: 1fr; }
