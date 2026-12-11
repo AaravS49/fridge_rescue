@@ -79,7 +79,11 @@ def create_app(config=None):
 
     @app.errorhandler(PyMongoError)
     def database_error(error):
-        app.logger.error("MongoDB request failed (%s)", type(error).__name__)
+        app.logger.error(
+            "MongoDB request failed (%s, code=%s)",
+            type(error).__name__,
+            getattr(error, "code", None),
+        )
         return render_template("error.html", title="Fridge temporarily unavailable", message="We could not reach the database. Please try again shortly.", hide_account=True), 503
 
     @app.errorhandler(404)
